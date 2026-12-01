@@ -15,7 +15,7 @@ const instrument = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: "NovaAtlas · Know it all",
+    default: "NovaAtlas",
     template: "%s · NovaAtlas",
   },
   description:
