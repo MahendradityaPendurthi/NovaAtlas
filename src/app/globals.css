@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #04060c;
+  --ink: #ece7dc;
+  --muted: #a7a9b6;
+  --faint: #6f7383;
+  --line: rgb(255 255 255 / 0.1);
+  --line-strong: rgb(255 255 255 / 0.2);
+  --glass: rgb(10 14 26 / 0.55);
+  --panel: rgb(9 12 22 / 0.78);
+  --gold: #e9b96c;
+  --gold-soft: rgb(233 185 108 / 0.14);
+  --sky: #9cbcff;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-glass: var(--glass);
+  --color-panel: var(--panel);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-sky: var(--sky);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-instrument);
+}
+
+html {
+  background: var(--bg);
+  scroll-padding-top: 6rem;
+}
+
+/* No body background: the fixed night-sky layer behind the page must show through. */
+body {
+  color: var(--ink);
+}
+
+::selection {
+  background: rgb(233 185 108 / 0.35);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Frosted panel used for the nav, inputs and the chat window. */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line-strong);
+    padding: 0.6rem 1.25rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s;
+  }
+  .pill:hover {
+    background: rgb(255 255 255 / 0.08);
+    border-color: rgb(255 255 255 / 0.35);
+  }
+
+  /* Small all-caps label, used sparingly. */
+  .kicker {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--faint);
+  }
+
+  .link {
+    text-decoration: underline;
+    text-decoration-color: rgb(233 185 108 / 0.5);
+    text-underline-offset: 4px;
+    transition: text-decoration-color 0.2s;
+  }
+  .link:hover {
+    text-decoration-color: var(--gold);
+  }
+
+  .prose-space p {
+    margin-top: 1em;
+    line-height: 1.75;
+    color: rgb(236 231 220 / 0.86);
+  }
+}
+
+/* ---------- Comets ----------
+   Each comet is rotated to face its direction of travel; the head leads and the tail trails behind.
+   Long cycles with a short visible window keep them occasional rather than busy. */
+.comet {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: var(--len, 220px);
+  height: 2px;
+  transform: rotate(var(--angle));
+  transform-origin: right center;
+  pointer-events: none;
+}
+.comet::before {
+  /* tail */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, rgb(156 188 255 / 0.25) 55%, rgb(255 250 240 / 0.95));
+  filter: blur(0.4px);
+}
+.comet::after {
+  /* head */
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: #fff;
+  transform: translateY(-50%);
+  box-shadow:
+    0 0 6px 2px rgb(255 255 255 / 0.9),
+    0 0 18px 6px rgb(156 188 255 / 0.45);
+}
+.comet-1,
+.comet-2,
+.comet-3,
+.comet-4,
+.comet-great {
+  opacity: 0;
+  animation: comet-fly var(--dur) linear var(--delay) infinite;
+}
+.comet-1 { --x: 78%; --y: 6%; --angle: 152deg; --dur: 13s; --delay: 2s; --dist: 75vmax; }
+.comet-2 { --x: 40%; --y: 2%; --angle: 140deg; --dur: 19s; --delay: 7s; --dist: 60vmax; --len: 170px; }
+.comet-3 { --x: 102%; --y: 28%; --angle: 166deg; --dur: 23s; --delay: 12s; --dist: 90vmax; --len: 260px; }
+.comet-4 { --x: 62%; --y: 14%; --angle: 128deg; --dur: 29s; --delay: 18s; --dist: 55vmax; --len: 150px; }
+
+/* One slow, larger comet with a soft golden tail that drifts across every so often. */
+.comet-great {
+  --x: 96%;
+  --y: 4%;
+  --angle: 158deg;
+  --dur: 70s;
+  --delay: 5s;
+  --dist: 120vmax;
+  --len: 420px;
+  height: 5px;
+  animation-name: comet-drift;
+}
+.comet-great::before {
+  background: linear-gradient(90deg, transparent, rgb(233 185 108 / 0.12) 40%, rgb(255 236 200 / 0.55) 85%, rgb(255 255 255 / 0.9));
+  filter: blur(2px);
+}
+.comet-great::after {
+  width: 7px;
+  height: 7px;
+  box-shadow:
+    0 0 10px 4px rgb(255 245 225 / 0.9),
+    0 0 40px 14px rgb(233 185 108 / 0.35);
+}
+
+/* The comet moves along its own axis (right = forward) because of the rotation. */
+@keyframes comet-fly {
+  0% { opacity: 0; translate: 0 0; }
+  1% { opacity: 1; }
+  7% { opacity: 1; }
+  10% { opacity: 0; translate: calc(cos(var(--angle)) * var(--dist)) calc(sin(var(--angle)) * var(--dist)); }
+  100% { opacity: 0; translate: calc(cos(var(--angle)) * var(--dist)) calc(sin(var(--angle)) * var(--dist)); }
+}
+@keyframes comet-drift {
+  0% { opacity: 0; translate: 0 0; }
+  4% { opacity: 0.9; }
+  30% { opacity: 0.9; }
+  36% { opacity: 0; translate: calc(cos(var(--angle)) * var(--dist)) calc(sin(var(--angle)) * var(--dist)); }
+  100% { opacity: 0; translate: calc(cos(var(--angle)) * var(--dist)) calc(sin(var(--angle)) * var(--dist)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comets {
+    display: none;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 1;
+  }
+}
