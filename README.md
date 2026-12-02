@@ -1,4 +1,9 @@
-# NovaAtlas
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/img/brand/NovaAtlas_gold_horizontal_dark.svg">
+    <img alt="NovaAtlas" src="public/img/brand/NovaAtlas_gold_horizontal_light.svg" width="420">
+  </picture>
+</h1>
 
 **Live site: [novaatlas.vercel.app](https://novaatlas.vercel.app)**
 
