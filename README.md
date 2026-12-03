@@ -7,7 +7,7 @@
 
 **Live site: [novaatlas.vercel.app](https://novaatlas.vercel.app)**
 
-NovaAtlas is a starting point for aspiring entrepreneurs: business jargon in plain words, the stories of founders and business leaders, live startup events in your city, the day's business news and how the markets are moving. AMD Quasar, the chat assistant in the corner, takes you to any of it.
+NovaAtlas(formerly known as Fin-Edumate) is a starting point for aspiring entrepreneurs: business jargon in plain words, the stories of founders and business leaders, live startup events in your city, the day's business news and how the markets are moving. AMD Quasar, the chat assistant in the corner, takes you to any of it.
 
 Made by [Mahendraditya Pendurthi](https://www.linkedin.com/in/mahendraditya-pendurthi/).
 
